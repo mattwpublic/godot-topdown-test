@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://d1r3klyy2h0si"]
+
+[ext_resource type="Script" uid="uid://44xbo133dm01" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://qua4h2rbvhxv" path="res://assets/textures/topdown-player.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://dme07hvftq4n3" path="res://assets/textures/gun-test.png" id="3_qlg0r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 16.0
+height = 62.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
+radius = 30.0
+height = 70.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 17
+script = ExtResource("1_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-13, 0)
+shape = SubResource("CapsuleShape2D_tuyoq")
+
+[node name="Body" type="Sprite2D" parent="."]
+scale = Vector2(10, 10)
+texture = ExtResource("2_dqkch")
+
+[node name="Gun" type="Sprite2D" parent="Body"]
+texture = ExtResource("3_qlg0r")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-5, 0)
+shape = SubResource("CapsuleShape2D_qhqgy")
+
+[node name="CameraRemoteTransform2D" type="RemoteTransform2D" parent="."]
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhj15d47u4i8m"]
+
+[ext_resource type="Script" uid="uid://qeixbb7uflvy" path="res://world.gd" id="1_k0juu"]
+[ext_resource type="PackedScene" uid="uid://dj8i2bhtl40u" path="res://scenes/box.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://d1r3klyy2h0si" path="res://scenes/player.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://c82ojrk7d3jtl" path="res://scenes/enemy.tscn" id="3_4wyf3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_e5uuo"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_k0juu")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+modulate = Color(4.47616e-06, 0.571195, 0.129583, 1)
+position = Vector2(785.5, 418)
+scale = Vector2(4011, 2864)
+mesh = SubResource("QuadMesh_e5uuo")
+metadata/_edit_lock_ = true
+
+[node name="Box" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(92, 69)
+
+[node name="Box2" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(1063, 68)
+
+[node name="Box3" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(442, 322)
+
+[node name="Box4" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(1052, 561)
+
+[node name="Box5" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(93, 565)
+
+[node name="Player" parent="." instance=ExtResource("2_rwgxs")]
+position = Vector2(564, 327)
+
+[node name="Enemy" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(935, 313)
+
+[node name="Enemy2" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(651, 143)
+
+[node name="Enemy3" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(112, 168)
+
+[node name="Enemy4" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(163, 382)
+
+[node name="Enemy5" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(315, 560)
+
+[node name="Enemy6" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(617, 600)
+
+[node name="Enemy7" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(886, 553)
+
+[node name="Enemy8" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(1110, 433)
+
+[node name="Enemy9" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(910, 104)
+
+[node name="Enemy10" parent="." instance=ExtResource("3_4wyf3")]
+position = Vector2(357, 70)
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(564, 327)
